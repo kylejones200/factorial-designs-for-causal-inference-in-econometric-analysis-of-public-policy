@@ -11,14 +11,7 @@ To demonstrate this method, consider transportation employment policy. Suppose a
 
 We constructed a 2×2 factorial design using public data on U.S. rail transportation employment:
 
-## About
 
-Place the code for this article in this repository.
-The original article export is saved as `article.md`.
-
-## Files
-
-Add your `.ipynb`, `.py`, `.yaml`, `.js`, `.ts`, or other project files here.
 
 ## Disclaimer
 
