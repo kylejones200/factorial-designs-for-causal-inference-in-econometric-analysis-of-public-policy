@@ -55,14 +55,14 @@ import seaborn as sns
 import matplotlib.pyplot as plt
 
 # Load the data (already preprocessed to include only relevant seasons and years)
-url = "https://github.com/kylejones200/time_series/blob/main/rail_factorial_data.csv"
-data = pd.read_csv(url, skiprows=1)
+url = "https://raw.githubusercontent.com/kylejones200/time_series/main/rail_factorial_data.csv"
+data = pd.read_csv(url, index_col=0)
 # Factorial ANOVA
 model = ols('Employment ~ C(Season) * C(Period)', data=data).fit()
 anova_table = sm.stats.anova_lm(model, typ=2)
 print(anova_table)
 # Interaction plot
-sns.pointplot(data=data, x='Season', y='Employment', hue='Period', ci=None)
+sns.pointplot(data=data, x='Season', y='Employment', hue='Period', errorbar=None)
 plt.title('Interaction Plot: Rail Employment')
 plt.ylabel('Employment')
 plt.savefig('rail_interaction_plot.png')
@@ -71,6 +71,7 @@ plt.show()
 
 ### Results
 
+Period dominates: mean rail employment fell from about 196,000 before the recession to about 148,000 after (F = 1,096, p < 0.001). Season alone has no detectable effect (F = 0.40, p = 0.54). The Season × Period interaction is F = 4.15, p = 0.055, just short of the conventional 0.05 threshold with six observations per cell.
 
 The interaction plot shows lines that are not parallel, suggesting that the relationship between season and employment may have shifted after the recession. This kind of result highlights the strength of factorial designs: they don't just answer *whether* something works, but *under what conditions* it works better or worse.
 
@@ -87,6 +88,8 @@ Factorial designs are an essential tool for policy analysis. They reduce the num
 # Prettier plot
 ###
 
+
+plot_data = data.pivot_table(index='Season', columns='Period', values='Employment').loc[['Winter', 'Summer']]
 
 # Plot again with fixed y-axis ticks
 plt.figure(figsize=(6, 4))

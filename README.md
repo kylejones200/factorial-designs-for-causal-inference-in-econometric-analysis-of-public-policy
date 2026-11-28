@@ -1,22 +1,13 @@
 # Factorial Designs for Causal Inference in Econometric Analysis of Public Policy
 
-Published: 2025-04-23
-Medium: [https://medium.com/@kyle-t-jones/factorial-designs-for-causal-inference-in-econometric-analysis-of-public-policy-ef978b229bc9](https://medium.com/@kyle-t-jones/factorial-designs-for-causal-inference-in-econometric-analysis-of-public-policy-ef978b229bc9)
+Companion code for the Medium article. A 2×2 factorial ANOVA tests whether US rail employment differs by season (Winter, Summer) and economic period (Pre-, Post-Recession), and whether the seasonal pattern changed after the recession.
 
-## Business context
+```bash
+pip install -r requirements.txt
+python main.py      # prints cell means and the ANOVA table, writes figures/rail_interaction_plot.png
+pytest
+```
 
-Factorial designs offer a method for testing these combinations systematically. They evaluate multiple factors at once, measuring both main effects --- the independent impact of each factor --- and interaction effects, where the effect of one factor depends on another. This approach moves beyond isolated trials, uncovering patterns that reflect the complexity of real-world programs.
+Data: `data/rail_factorial_data.csv`, 24 monthly observations (6 per cell). The same file is served at `https://raw.githubusercontent.com/kylejones200/time_series/main/rail_factorial_data.csv`.
 
-To demonstrate this method, consider transportation employment policy. Suppose a policy analyst wants to understand how seasonal labor dynamics and economic cycles influence employment in the rail sector. Rather than testing these variables separately, a factorial design reveals whether they interact.
-
-We constructed a 2×2 factorial design using public data on U.S. rail transportation employment:
-
-
-
-## Disclaimer
-
-Educational/demo code only. Not financial, safety, or engineering advice. Use at your own risk. Verify results independently before any production or operational use.
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+Result: Period F = 1,096 (p < 0.001); Season F = 0.40 (p = 0.54); interaction F = 4.15 (p = 0.055).
